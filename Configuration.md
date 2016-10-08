@@ -18,7 +18,7 @@ tagging:
 ```yml
   - id: com.sideci.json
     pattern: Net::HTTP
-    message: Should use `HTTPClient` instead of `Net::HTTP`
+    message: "Should use HTTPClient instead of Net::HTTP"
     justification:
       - No exception!
     before:
