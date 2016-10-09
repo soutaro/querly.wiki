@@ -13,9 +13,7 @@
 * *method* `(` *args* `)` (method call with any receiver)
 * *expr* `.` *method* (method call with any args)
 * *expr* `.` *method* `(` *args* `)` (method call)
-* *number* (number literal)
-* `:` *symbol* (symbol literal)
-* `:` *type* `:` (any literal of *type*)
+* *literal*
 * `self` (self)
 * `!` *expr*
 
