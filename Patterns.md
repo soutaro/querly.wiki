@@ -1,4 +1,4 @@
-# Pattern BNF
+# Syntax
 
 ## Toplevel
 
