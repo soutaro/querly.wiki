@@ -51,6 +51,19 @@ update_attribute(:name, name)      # f(:symbol:, :string:) does not match
 * `...` `,` *kwargs* (any argument sequence, followed by keyword arguments)
 * `...` (any argument sequence, including any keyword arguments)
 
+### Literals
+
+* `123` (integer)
+* `1.23` (float)
+* `:foobar` (symbol)
+* `:symbol:` (any symbol literal)
+* `:string:` (any string literal)
+* `:dstr:` (any dstr `"hi #{name}"`)
+* `true`, `false` (true and false)
+* `nil` (nil)
+* `:number:`, `:int:`, `:float:` (any number, any integer, any float)
+* `:bool:` (true or false)
+
 ### kwargs
 
 * *symbol* `:` *expr* `,` ...
@@ -115,6 +128,11 @@ def f()
   bar
 end
 ```
+
+# Difference from Ruby
+
+* Method call parenthesis cannot be omitted (if omitted, it means *any arguments*)
+* `+`, `-`, `[]` or other *operator* should be written as method calls like `_.+(_)`, `[]=(:string:, _)`
 
 # Testing
 
