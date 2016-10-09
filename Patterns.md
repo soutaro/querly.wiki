@@ -24,21 +24,58 @@
 * `p(_)` `p` call with one argument, any receiver
 * `self.p(1)` `p` call with `1`, receiver is `self` or omitted.
 * `foo.bar.baz` `baz` call with receiver of `bar` call of receiver of `foo` call
+* `update_attribute(:symbol:, :string:)` `update_attribute` call with symbol and string literals
 
-## args
+```rb
+p 1        # p(_) matches
+p 2        # p(_) matches
+p 1, 2, 3  # p(_) does not match
+
+p(1)       # self.p(1) matches
+
+foo(1).bar {|x| x+1 }.baz(3)  # foo.bar.baz matches
+(1+2).foo.bar(*args).baz.bla  # foo.bar.baz matches, partially
+foo.xyz.bar.baz               # foo.bar.baz does not match
+
+update_attribute(:name, "hoge")    # f(:symbol:, :string:) matches
+update_attribute(:name, name)      # f(:symbol:, :string:) does not match
+```
+
+## args & kwargs
+
+### args
 
 * *expr* `,` *args*
 * *expr* `,` *kwargs*
 * *expr*
-* `...` `,` *kwargs*
-* `...`
+* `...` `,` *kwargs* (any argument sequence, followed by keyword arguments)
+* `...` (any argument sequence, including any keyword arguments)
 
-## kwargs
+### kwargs
 
 * *symbol* `:` *expr* `,` ...
 * `!` *symbol* `:` *expr* `,` ...
 * `...`
 * `&` *expr*
+
+### Examples
+
+```
+f(1,2,3)   # f(...), f(1,2,...), and f(1, ...) matches
+           # f(_,_), f(0, ...) does not match
+
+JSON.load(string, symbolize_names: true)   # JSON.load(..., symbolize_names: true) matches
+                                           # JSON.load(symbolize_names: true) does not match
+
+record.update(email: email, name: name)    # update(name: _, email: _) matches
+                                           # update(name: _) does not match
+                                           # update(name: _, ...) matches
+                                           # update(!id: _, ...) matches
+
+article.try(&:author)        # try(&:symbol:) matches
+article.try(:author)         # try(&:symbol:) does not match
+article.try {|x| x.author }  # try(&:symbol:) does not match
+```
 
 ## kind
 
