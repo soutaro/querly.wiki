@@ -71,7 +71,7 @@ update_attribute(:name, name)      # f(:symbol:, :string:) does not match
 
 ### Examples
 
-```
+```rb
 f(1,2,3)   # f(...), f(1,2,...), and f(1, ...) matches
            # f(_,_), f(0, ...) does not match
 
