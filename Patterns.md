@@ -10,12 +10,23 @@
 
 * `_` (any expr)
 * *method* (method call, with any receiver and any args)
-* *method* `(` *args* `)` (method call with any receiver)
-* *expr* `.` *method* (method call with any args)
-* *expr* `.` *method* `(` *args* `)` (method call)
+* *method* `(` *args* `)` *block_spec* (method call with any receiver)
+* *receiver* *method* (method call with any args)
+* *receiver* *method* `(` *args* `)` *block_spec* (method call)
 * *literal*
 * `self` (self)
 * `!` *expr*
+
+### block_spec
+
+* (no spec)
+* `{}` (method call should be with block)
+* `!{}` (method call should not be with block)
+
+### receiver
+
+* *expr* `.` (receiver matching with the pattern)
+* *expr* `...` (some receiver in the chain matching with the pattern)
 
 ### Examples
 
@@ -23,6 +34,7 @@
 * `self.p(1)` `p` call with `1`, receiver is `self` or omitted.
 * `foo.bar.baz` `baz` call with receiver of `bar` call of receiver of `foo` call
 * `update_attribute(:symbol:, :string:)` `update_attribute` call with symbol and string literals
+* `File.open(...) !{}` `File.open` call but without block
 
 ```rb
 p 1        # p(_) matches
@@ -37,6 +49,10 @@ foo.xyz.bar.baz               # foo.bar.baz does not match
 
 update_attribute(:name, "hoge")    # f(:symbol:, :string:) matches
 update_attribute(:name, name)      # f(:symbol:, :string:) does not match
+
+foo.bar.baz               # foo.bar.baz matches
+foo.bar.baz               # foo...baz matches
+bar.foo.baz               # foo...bar...baz does not match
 ```
 
 ## args & kwargs
