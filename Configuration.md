@@ -7,7 +7,7 @@ rules:
   ...
 preprocessor:
   ...
-tagging:
+check:
   ...
 ```
 
@@ -41,7 +41,7 @@ The rule hash contains following keys:
 When your project contains `.slim`, `.haml`, or any templates which contains Ruby code, preprocessor is to translate the templates to Ruby code.
 `preprocessor` is a hash; key of extension of the templates, value of command line.
 
-```
+```yml
 .slim: slimrb --compile
 ```
 
@@ -49,5 +49,42 @@ The command will be executed with stdin of template code, and should emit ruby c
 
 > Unfortunately, there is no good option to do that with `haml` gem or erb...
 
-# tagging
+# check
+
+Define set of rules to check for each file.
+
+```yml
+check:
+  - path: /test
+    rules:
+      - com.acme.corp
+      - append: com.acme.corp
+      - except: com.acme.corp
+      - only: com.acme.corp
+  - path: /test/unit
+    rules:
+      - append:
+          tags: foo bar
+      - except:
+          tags: foo bar
+      - only:
+          tags: foo bar
+```
+
+* `path` Files to apply the rules in `.gitignore` syntax
+* `rules` Rules to check
+
+All matching `check` element against given file name will be applied, sequentially.
+
+* `/lib/bar.rb` => no checks will be applied (all rules)
+* `/test/test_helper.rb` => `/test` check will be applied
+* `/test/unit/account_test.rb` => `/test` and `/test/unit` checks will be applied
+
+## Rules
+
+You can use `append:`, `except:` and `only:` operation.
+
+* `append:` appends rules to current rule set
+* `except:` removes rules from current rule set
+* `only:` update current rule set
 
