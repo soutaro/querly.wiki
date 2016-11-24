@@ -43,11 +43,15 @@ When your project contains `.slim`, `.haml`, or any templates which contains Rub
 
 ```yml
 .slim: slimrb --compile
+.haml: bundle exec querly-pp haml -I lib -r your_custom_plugin
 ```
 
 The command will be executed with stdin of template code, and should emit ruby code to stdout.
 
-> Unfortunately, there is no good option to do that with `haml` gem or erb...
+## querly-pp
+
+Querly 0.2.0 ships with `querly-pp` command line tool which compiles given HAML source to Ruby script.
+`-I` and `-r` options can be used to use plugins.
 
 # check
 
