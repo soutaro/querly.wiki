@@ -23,9 +23,9 @@ It's the time to add a new Querly rule. When someone tries to add new scenario w
 - id: sample.scenario_with_js_option
   pattern: "scenario(..., js: _, ...)"
   message: |
-      You do not need js:true option
+    You do not need js:true option
 
-      We are using Poltergeist as both default_driver and javascript_driver!
+    We are using Poltergeist as both default_driver and javascript_driver!
   before:
     - "scenario 'hello world', js: true, type: :feature do end"
   after:
